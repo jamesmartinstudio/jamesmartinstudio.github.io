@@ -230,6 +230,82 @@
             outline-offset: 3px;
         }
 
+        /* Glitched Rebirth: video and still image viewer */
+
+        .image-viewer video {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: 75vh;
+            margin: 0 auto;
+        }
+
+        .viewer-carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            border-radius: 8px;
+        }
+
+        .viewer-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .viewer-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+        }
+
+        #rebirth-view .viewer-slide video,
+        #rebirth-view .viewer-slide img {
+            max-height: 66vh;
+        }
+
+        .viewer-thumbs {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .viewer-thumb {
+            width: 56px;
+            height: 84px;
+            padding: 0;
+            background: transparent;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: opacity 0.2s, border-color 0.2s;
+        }
+
+        .viewer-thumb img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .viewer-thumb:hover {
+            opacity: 0.85;
+        }
+
+        .viewer-thumb[aria-current="true"] {
+            opacity: 1;
+            border-color: #B8F2E6;
+        }
+
+        .viewer-thumb:focus-visible {
+            outline: 2px solid #FFFFFF;
+            outline-offset: 3px;
+        }
+
         /* Dividers and footer */
 
         hr {
@@ -335,6 +411,41 @@
             </p>
 
             <div class="row row-cols-1 row-cols-md-2 g-4">
+
+                <!-- Glitched Rebirth (Art 74 final) -->
+
+                <article class="col">
+                    <button class="image-button"
+                            type="button"
+                            popovertarget="rebirth-view"
+                            aria-label="Enlarge Glitched Rebirth">
+                        <video class="project-media"
+                               autoplay
+                               muted
+                               loop
+                               playsinline
+                               preload="auto"
+                               poster="images/glitched_rebirth_poster.jpg"
+                               aria-hidden="true">
+                            <source src="images/glitched_rebirth.mp4" type="video/mp4">
+                        </video>
+                    </button>
+
+                    <h3 class="project-title">
+                        <a href="glitched_rebirth/index.html">Glitched Rebirth</a>
+                    </h3>
+
+                    <p>
+                        <a href="glitched_rebirth/index.html">
+                            View Project Page
+                        </a>
+                    </p>
+
+                    <p class="tools">
+                        <strong>Tools used:</strong>
+                        TextEdit (data bending), Adobe Photoshop, and Adobe After Effects
+                    </p>
+                </article>
 
                 <!-- Mashup video -->
 
@@ -907,6 +1018,55 @@
 
     <!-- Enlarged Art 74 images -->
 
+    <!-- Glitched Rebirth: looping video with an arrow to the still image -->
+
+    <div class="image-viewer"
+         id="rebirth-view"
+         popover
+         role="dialog"
+         aria-label="Glitched Rebirth larger view">
+
+        <button class="viewer-close"
+                type="button"
+                popovertarget="rebirth-view"
+                popovertargetaction="hide"
+                aria-label="Close enlarged view"
+                autofocus>
+            <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="viewer-carousel" tabindex="0" aria-label="Glitched Rebirth views">
+            <div class="viewer-slide" data-caption="Glitched Rebirth (animated)">
+                <video muted
+                       loop
+                       playsinline
+                       preload="metadata"
+                       poster="images/glitched_rebirth_poster.jpg"
+                       aria-label="Glitched Rebirth animated version">
+                    <source src="images/glitched_rebirth.mp4" type="video/mp4">
+                </video>
+            </div>
+
+            <div class="viewer-slide" data-caption="Glitched Rebirth (still)">
+                <img src="images/glitched_rebirth.jpg"
+                     alt="Glitched Rebirth collage poster: torn-paper title text over data-bent, pixelated images"
+                     loading="lazy">
+            </div>
+        </div>
+
+        <div class="viewer-thumbs">
+            <button class="viewer-thumb" type="button" aria-label="Show animated version" aria-current="true">
+                <img src="images/glitched_rebirth_poster.jpg" alt="">
+            </button>
+
+            <button class="viewer-thumb" type="button" aria-label="Show still image">
+                <img src="images/glitched_rebirth.jpg" alt="">
+            </button>
+        </div>
+
+        <p class="viewer-caption">Glitched Rebirth (animated)</p>
+    </div>
+
     <div class="image-viewer"
          id="meme-view"
          popover
@@ -1376,6 +1536,80 @@
 
         <p>Photo 10</p>
     </div>
+
+    <!-- Glitched Rebirth carousel: swipe or click a thumbnail to switch views -->
+
+    <script>
+        const rebirthViewer = document.getElementById("rebirth-view");
+        const rebirthTrack = rebirthViewer.querySelector(".viewer-carousel");
+        const rebirthSlides = rebirthViewer.querySelectorAll(".viewer-slide");
+        const rebirthThumbs = rebirthViewer.querySelectorAll(".viewer-thumb");
+        const rebirthVideo = rebirthViewer.querySelector("video");
+        const rebirthCaption = rebirthViewer.querySelector(".viewer-caption");
+        let rebirthIndex = 0;
+
+        // Slide the track to a view
+        function goToRebirthSlide(index, smooth) {
+            index = Math.max(0, Math.min(index, rebirthSlides.length - 1));
+            rebirthTrack.scrollTo({
+                left: rebirthSlides[index].offsetLeft - rebirthTrack.offsetLeft,
+                behavior: smooth ? "smooth" : "instant"
+            });
+        }
+
+        // Update the thumbnails, caption, and video when the view changes
+        function setRebirthActive(index) {
+            rebirthIndex = index;
+
+            rebirthThumbs.forEach(function (thumb, i) {
+                thumb.setAttribute("aria-current", i === index ? "true" : "false");
+            });
+
+            rebirthCaption.textContent = rebirthSlides[index].dataset.caption;
+
+            // Only play the video while it is in view
+            if (index === 0 && rebirthViewer.matches(":popover-open")) {
+                rebirthVideo.play();
+            } else {
+                rebirthVideo.pause();
+            }
+        }
+
+        // Work out which view is showing after a swipe or scroll
+        rebirthTrack.addEventListener("scroll", function () {
+            const index = Math.round(rebirthTrack.scrollLeft / rebirthTrack.clientWidth);
+            if (index !== rebirthIndex) {
+                setRebirthActive(index);
+            }
+        });
+
+        rebirthThumbs.forEach(function (thumb, i) {
+            thumb.addEventListener("click", function () {
+                goToRebirthSlide(i, true);
+            });
+        });
+
+        // Left and right arrow keys also switch views
+        rebirthViewer.addEventListener("keydown", function (event) {
+            if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                goToRebirthSlide(rebirthIndex - 1, true);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                goToRebirthSlide(rebirthIndex + 1, true);
+            }
+        });
+
+        // Always open on the video, and stop it when the viewer closes
+        rebirthViewer.addEventListener("toggle", function (event) {
+            if (event.newState === "open") {
+                goToRebirthSlide(0, false);
+                setRebirthActive(0);
+            } else {
+                rebirthVideo.pause();
+            }
+        });
+    </script>
 
 </body>
 
