@@ -61,6 +61,32 @@
             font-size: 15px;
             color: #B8F2E6;
         }
+
+        /* Write-up below the piece. Process screenshots will go on the right. */
+
+        .writeup {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .writeup-section {
+            margin-bottom: 48px;
+        }
+
+        .writeup h2 {
+            font-size: 26px;
+            margin: 0 0 16px;
+        }
+
+        .writeup p {
+            margin: 0 0 20px;
+        }
+
+        code {
+            font-size: 15px;
+            color: #B8F2E6;
+        }
     </style>
 </head>
 
@@ -74,29 +100,104 @@
 
             <h1>Glitched Rebirth</h1>
 
-            <video autoplay
-                   muted
-                   loop
-                   playsinline
-                   poster="../images/glitched_rebirth_poster.jpg"
-                   aria-label="Glitched Rebirth, animated version">
+            <video autoplay muted loop playsinline poster="../images/glitched_rebirth_poster.jpg"
+                aria-label="Glitched Rebirth, animated version">
                 <source src="../images/glitched_rebirth.mp4" type="video/mp4">
             </video>
 
             <p>
-                I made Glitched Rebirth by opening my past design projects and projects done in Art 74 in
-                TextEdit, corrupting the raw code, and collaging the broken
-                pieces into a new multimedia poster. Keeping the torn paper,
-                masking tape, and title text completely still while the
-                glitched layers blink underneath gives it a balance between
-                raw digital noise and physical texture. Instead of letting old
-                projects sit around, I wanted to tear them apart and turn them
-                into something alive.
+                I made Glitch Rebirth by opening my past design projects
+                and projects done in Art 74 in TextEdit, currupting the raw code
+                and collaging the broken piences into a new multimedia poster. Keeping the torn
+                paper, masking tape, and title completely still while the glitched
+                layers blink underneath gives it a balance between raw digital noise
+                and physical texture. Instead of letting old project sit around I wanted
+                to tear them apart and turn them into something alive.
             </p>
 
             <p class="tools">
                 Tools used: TextEdit (data bending), Adobe Photoshop, and Adobe After Effects
             </p>
+
+        </div>
+
+        <!-- Write-up -->
+
+        <div class="writeup">
+
+            <section class="writeup-section">
+                <h2>Process</h2>
+                <p>
+                    I started by gathering old compositions in a compossitions
+                    folder and changing their raw characters, relocating code, deleting code
+                    by hand. That caused background-color
+                    shifts, pixel blocks, and tears I couldn't fully predict.
+                    After, I documented the glitches with screenshots.
+
+                </p>
+
+                <p> Then, in Photoshop, I cut out pieces of the glitched screenshots
+                    and collaged them together using masking and layering. I also
+                    included some of the raw code from the broken files so viewers can see what the images look like
+                    underneath. </p>
+
+                <p>
+                    Finally, I animated it in After Effects. The paper, tape,
+                    and title stay completely still. Only four glitch layers
+                    blink underneath, each at its own pace, driven by
+                    posterizeTime and random inputs written in JavaScript
+                    . A light black-and-white grain ties it all
+                    together.
+                </p>
+            </section>
+
+            <section class="writeup-section">
+                <h2>Glitch as intention</h2>
+                <p>
+                    Nick Briz describes a glitch as an unexpected moment in a
+                    system that makes you notcie the system itself. He says glitch art
+                    is "anytime an artist intentionally leverages that moment, by either
+                    recontextualizing or provoking glitches." Glitch Rebirth encapsulates both
+                    of these conditional statements. I couldn't predict exactly how each
+                    files would break, but I chose to break them anyways. Then I took
+                    those erros out of the files they came from and framed them inside a poster.
+                </p>
+                <p>
+                    Briz also talks about how many glitich artists frame and "domesticate"
+                    glitches so other people can consider them. That's why I decided to include
+                    physical design elements such as the tape and torn paper into the piece: 
+                    they pin disorder and repurpose errors into something reborn.
+                </p>
+            </section>
+
+            <section class="writeup-section">
+                <h2>What I wanted to find out</h2>
+                <p>
+                    How much can you break an image before it stops being
+                    itself? What happens when random digital glitches are held
+                    together by real things like paper and tape? And how little
+                    motion do you need to make a poster feel alive? It turned
+                    out three blinking layers were enough.
+                </p>
+            </section>
+
+            <section class="writeup-section">
+                <h2>Why it mattered to me</h2>
+                <p>
+                    I usually try to make everything clean and controlled from
+                    the start. Databending didn't let me do that. I had to give
+                    up control and learn to pick the best accidents instead of
+                    preventing them.
+                </p>
+                <p>
+                    When I tested the timing, I tried faster strobes and more
+                    blinking layers, but it got overwhelming. Pulling back to
+                    three layers at a slower pace, and leaving the type still so
+                    it could breathe, made the piece much stronger. I learned
+                    that breaking things apart and holding back can work
+                    together.
+                </p>
+            </section>
 
         </div>
 
