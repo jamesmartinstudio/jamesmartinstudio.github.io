@@ -83,6 +83,59 @@
             margin: 0 0 20px;
         }
 
+        /* Paragraphs with a process screenshot on the right */
+
+        .text-with-image {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 64px;
+            align-items: start;
+            margin: 0 0 28px;
+        }
+
+        .text-with-image p {
+            margin: 0;
+        }
+
+        .side-text p + p {
+            margin-top: 20px;
+        }
+
+        .side-images figure {
+            margin: 0 0 16px;
+        }
+
+        .side-images figure:last-child {
+            margin-bottom: 0;
+        }
+
+        .side-images img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        .side-images .portrait {
+            max-width: 250px;
+            margin: 0 auto;
+        }
+
+        .side-images figcaption {
+            margin-top: 8px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        @media (max-width: 767px) {
+            .text-with-image {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+        }
+
         code {
             font-size: 15px;
             color: #B8F2E6;
@@ -127,7 +180,9 @@
 
             <section class="writeup-section">
                 <h2>Process</h2>
-                <p>
+                <div class="text-with-image">
+                    <div class="side-text">
+                        <p>
                     I started by gathering old compositions in a compositions
                     folder and changing their raw characters, relocating code, deleting code
                     by hand. That caused background-color
@@ -136,12 +191,12 @@
 
                 </p>
 
-                <p> Then, in Photoshop, I cut out pieces of the glitched screenshots
+                        <p> Then, in Photoshop, I cut out pieces of the glitched screenshots
                     and collaged them together using masking and layering. I also
                     included some of the raw code from the broken files so viewers can see what the images look like
                     underneath. </p>
 
-                <p>
+                        <p>
                     Finally, I animated it in After Effects. The paper, tape,
                     and title stay completely still. Only four glitch layers
                     blink underneath, each at its own pace, driven by
@@ -149,6 +204,19 @@
                     . A light black-and-white grain ties it all
                     together.
                 </p>
+                    </div>
+
+                    <div class="side-images">
+                        <figure>
+                        <img src="../images/glitched_rebirth_process/masking.png" alt="Cutting a glitched image out with a pen path and layer mask in Photoshop" loading="lazy">
+                        <figcaption>Cutting a glitch out in Photoshop.</figcaption>
+                    </figure>
+                        <figure>
+                        <img src="../images/glitched_rebirth_process/after_effects.jpg" alt="The glitch layers in After Effects, with the poster preview and timeline" loading="lazy">
+                        <figcaption>The glitch layers set up in After Effects.</figcaption>
+                    </figure>
+                    </div>
+                </div>
             </section>
 
             <section class="writeup-section">
@@ -173,13 +241,16 @@
 
             <section class="writeup-section">
                 <h2>Why This?</h2>
-                <p>
+                <div class="text-with-image">
+                    <div class="side-text">
+                        <p>
                     I usually try to make everything clean and controlled from
                     the start. Databending didn't let me do that. I had to give
                     up control and perfectionalism and learn to pick the best accidents instead of
                     preventing them.
                 </p>
-                <p>
+
+                        <p>
                     I still wanted the disorderliness to sit inside some structure so,
                     I incorporated key design principles such as hierarchy, contrast,
                     balance, and alignment. The bold title is the first thing you read,
@@ -190,6 +261,15 @@
                      vision balance the overall work. The glitches themselves are unpredictable,
                      but the overall composition around them is intentional.
                 </p>
+                    </div>
+
+                    <div class="side-images">
+                        <figure>
+                        <img class="portrait" src="../images/glitched_rebirth_process/grid_guides.jpg" alt="The finished poster in Photoshop with cyan guides dividing it into a grid" loading="lazy">
+                        <figcaption>The grid and guides behind the layout.</figcaption>
+                    </figure>
+                    </div>
+                </div>
             </section>
 
         </div>
